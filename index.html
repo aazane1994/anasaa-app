@@ -7,10 +7,21 @@
     <meta name="description" content="Anas Aazane construye herramientas digitales para pymes y equipos. Próximamente en anasaa.app; Jornada ya está en vivo." />
     <link rel="icon" href="data:," />
     <title>Anasaa — Próximamente</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <link rel="preload" as="font" href="fonts/manrope.woff2" type="font/woff2" crossorigin />
+    <script defer src="demo.js"></script>
     <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url(fonts/manrope.woff2) format("woff2");
+        font-weight: 200 800;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "IBM Plex Mono";
+        src: url(fonts/plex-mono.woff2) format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
       :root {
         color-scheme: light dark;
         --bg: #f4f7fb;
@@ -188,242 +199,222 @@
       }
       .lede strong { color: var(--ink); font-weight: 700; }
 
-      /* ---------- Tarjeta Jornada ---------- */
+      /* ---------- Jornada ---------- */
       .project { padding-bottom: clamp(48px, 8vh, 80px); }
       .card {
+        --paper: #fff;
+        --tint: #f0f5ff;
+        --accent: #2052dc;
         display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
+        grid-template-columns: 1.04fr 1fr;
+        align-items: center;
+        position: relative;
+        isolation: isolate;
         overflow: hidden;
+        padding: clamp(32px, 4.5vw, 56px);
+        border-radius: 30px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        box-shadow: var(--shadow);
       }
-      .card-body {
-        padding: clamp(28px, 4.5vw, 48px);
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 0 32%;
+        background: url(ondas.svg) center / 100% 100% no-repeat;
+        mask-image: linear-gradient(90deg, transparent, #000 45%);
+        z-index: -1;
       }
-      .card-top {
+      .card-top, .live, .btn, .tabs, .panel-top, .state, .workday, .actions, .item {
         display: flex;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
       }
-      .card-top h2 {
-        margin: 0;
-        font-size: clamp(30px, 4vw, 40px);
-        letter-spacing: -0.025em;
-        font-weight: 800;
-        line-height: 1;
-      }
-      .badge-live {
-        display: inline-flex;
-        align-items: center;
+      .card-top { gap: 10px; font-size: clamp(38px, 4.7vw, 54px); }
+      .j-mark { width: 1.16em; margin-left: -.1em; }
+      .card h2 { font-size: 1em; letter-spacing: -.055em; margin: 0; line-height: 1.1; }
+      .live, .state {
         gap: 7px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        background: var(--live-bg);
-        color: var(--live);
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.02em;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.4;
+        padding: 6px 11px;
+        color: #067552;
+        background: #e2f8ee;
       }
-      .badge-live .dot {
-        width: 7px;
-        height: 7px;
+      .live { margin: 6px 0 0 8px; }
+      .live::before, .state::before {
+        content: "";
+        width: 6px;
+        height: 6px;
         border-radius: 50%;
         background: currentColor;
-        animation: pulse-live 2.4s ease-in-out infinite;
       }
-      @keyframes pulse-live {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.35; }
-      }
+      .live::before { box-shadow: 0 0 0 3px #14ad7f1a; }
       .card-desc {
         margin: 18px 0 0;
-        font-size: 17.5px;
-        line-height: 1.62;
-        color: var(--muted);
+        max-width: 41ch;
+        font-size: clamp(16px, 1.65vw, 18px);
         font-weight: 500;
-        max-width: 46ch;
-        text-wrap: pretty;
-      }
-      .chips {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 24px 0 0;
-        padding: 0;
-      }
-      .chips li {
-        padding: 6px 13px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: var(--surface-2);
-        font-size: 13.5px;
-        font-weight: 600;
+        line-height: 1.58;
         color: var(--muted);
+        text-wrap: balance;
       }
-      .card-actions {
-        margin-top: auto;
-        padding-top: 34px;
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 16px 20px;
+      .explore { margin-top: 26px; }
+      #demo-label {
+        margin: 0 0 10px;
+        color: var(--muted);
+        font: 600 11px/1.4 "IBM Plex Mono", monospace;
+        letter-spacing: .12em;
+        text-transform: uppercase;
       }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        min-height: 52px;
-        padding: 13px 24px;
-        border-radius: 14px;
-        background: var(--blue-strong);
-        color: #fff;
-        text-decoration: none;
-        font-size: 16.5px;
+      .tabs { gap: 6px; flex-wrap: wrap; }
+      .card [hidden] { display: none; }
+      .card button, .btn {
+        font-size: 14px;
+        line-height: 1.2;
+        font-family: inherit;
         font-weight: 700;
-        letter-spacing: -0.01em;
-        box-shadow: 0 12px 26px -12px rgba(37, 99, 235, 0.65);
-        transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-      }
-      .btn:hover {
-        background: var(--blue);
-        transform: translateY(-1px);
-        box-shadow: 0 16px 30px -12px rgba(37, 99, 235, 0.7);
-      }
-      .btn svg { transition: transform 0.15s ease; }
-      .btn:hover svg { transform: translate(2px, -2px); }
-      .card-domain {
-        font-family: "IBM Plex Mono", ui-monospace, monospace;
-        font-size: 13.5px;
-        color: var(--muted);
-      }
-
-      /* Panel visual abstracto: reloj + semana */
-      .card-visual {
-        position: relative;
-        background:
-          radial-gradient(420px 300px at 80% 0%, var(--glow), transparent 70%),
-          var(--surface-2);
-        border-left: 1px solid var(--line);
-        padding: clamp(24px, 3.5vw, 40px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      .mock {
-        width: 100%;
-        max-width: 400px;
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 14px;
-      }
-      .mock-panel {
-        background: var(--surface);
+        cursor: pointer;
         border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 18px;
-        box-shadow: 0 14px 34px -20px rgba(15, 23, 42, 0.35);
+        color: var(--ink);
+        background: var(--paper);
+        transition: transform .18s, box-shadow .18s, background-color .18s, color .18s;
       }
-      .mock-clock {
+      .tabs button { padding: 9px clamp(9px, 1vw, 14px); border-radius: 11px; min-height: 40px; }
+      .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+      .card .btn {
+        display: inline-flex;
+        gap: 22px;
+        min-height: 54px;
+        margin-top: 30px;
+        padding: 14px 23px;
+        border-radius: 15px;
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: -.01em;
+        text-decoration: none;
+        box-shadow: 0 9px 18px -8px #1854f077, inset 0 1px 0 #ffffff46;
+      }
+      .card .btn, .actions button:first-child, .actions button:only-child {
+        color: white;
+        border-color: #2154df;
+        background: linear-gradient(#326bff, #1b4edf);
+      }
+      .preview {
+        container-type: inline-size;
+        justify-self: center;
+        width: min(91%, 370px);
+        padding: 25px 26px 26px;
+        border: 1px solid #ffffffab;
+        border-radius: 27px;
+        background: var(--paper);
+        box-shadow: 0 32px 48px -16px #04236745, 0 8px 14px #072f7a10,
+                    0 0 0 6px #ffffff42, 0 0 0 7px #ffffff80;
+        font-variant-numeric: tabular-nums;
+      }
+      [role="tabpanel"] { display: flex; flex-direction: column; min-height: max(284px, 112px + 56cqw); }
+      .panel-top, .workday, .item { justify-content: space-between; }
+      .panel-top { gap: 8px; min-height: 30px; }
+      .panel-top h3 { margin: 0; font-size: 20px; letter-spacing: -.045em; }
+      .panel-top strong { color: var(--accent); }
+      .workday { margin-block: auto; padding-block: 18px; }
+      .dial {
+        position: relative;
+        width: 56%;
+        aspect-ratio: 1;
+        container-type: inline-size;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        padding-inline: 22px;
-      }
-      .mock-clock .ring {
-        width: 92px;
-        height: 92px;
-        border-radius: 50%;
-        border: 3px solid var(--blue-soft);
-        display: grid;
-        place-items: center;
-        position: relative;
-      }
-      .mock-clock .ring::before {
-        content: "";
-        position: absolute;
-        inset: -3px;
-        border-radius: 50%;
-        border: 3px solid transparent;
-        border-top-color: var(--blue);
-        border-right-color: var(--blue);
-        transform: rotate(38deg);
-      }
-      .mock-btn {
-        width: 76px;
-        height: 10px;
-        border-radius: 999px;
-        background: var(--blue-strong);
-      }
-      .mock-week {
-        display: flex;
         flex-direction: column;
-        gap: 10px;
-        justify-content: center;
+        color: #65f8d3;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at 68% 12%, #254e90, #0c2650 64%, #091d3c);
+        box-shadow: inset 1px 2px 6px #91caf94a, 0 9px 20px -9px #0f326b77;
       }
-      .mock-row {
+      .dial svg { position: absolute; inset: 0; width: 100%; }
+      .dial time { font-size: 15.4cqw; font-weight: 800; letter-spacing: -.035em; color: white; }
+      .dial span { font-size: 6.5cqw; margin-top: 2%; font-weight: 600; color: #cae0ff; }
+      .workday dl { width: 34%; margin: 0; }
+      .workday dl div + div { border-top: 1px solid var(--line); padding-top: 7px; margin-top: 7px; }
+      .workday dt, .preview small { color: var(--muted); font-size: 12px; font-weight: 600; }
+      .workday dd { margin: 1px 0 0; font-size: 16px; font-weight: 800; }
+      .actions { gap: 10px; }
+      .actions button {
         display: flex;
+        justify-content: center;
         align-items: center;
-        gap: 10px;
-      }
-      .mock-row .day {
-        width: 22px;
-        height: 8px;
-        border-radius: 999px;
-        background: var(--line);
-        flex: none;
-      }
-      .mock-row .bar {
-        height: 14px;
-        border-radius: 6px;
-        background: var(--blue-soft);
-        position: relative;
-        overflow: hidden;
+        gap: 7px;
+        border-radius: 12px;
         flex: 1;
+        min-height: 46px;
+        padding: 8px 3px;
       }
-      .mock-row .bar::before {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: var(--fill, 70%);
-        border-radius: 6px;
-        background: var(--blue);
-        opacity: 0.85;
+      .actions i { width: 10px; height: 10px; border-radius: 2px; background: #e32d53; }
+      #clock[data-state="paused"] .dial { color: #ffd475; }
+      #clock[data-state="paused"] #pause svg, #clock[data-state="done"] #punch i {
+        width: 11px;
+        height: 12px;
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
       }
-      .mock-row.is-off .bar::before { display: none; }
-      .mock-wide {
-        grid-column: 1 / -1;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 14px 18px;
-      }
-      .mock-wide .check {
-        width: 26px;
-        height: 26px;
-        border-radius: 50%;
-        background: var(--live-bg);
-        color: var(--live);
+      #clock[data-state="paused"] path { display: none; }
+      #clock[data-state="done"] .state { background: var(--tint); color: var(--accent); }
+      .shifts { padding: 0; margin: 14px 0 0; }
+      .shifts li {
         display: grid;
-        place-items: center;
-        flex: none;
+        grid-template-columns: 1fr 2.4fr 1.3fr;
+        align-items: center;
+        font-size: 14px;
+        font-weight: 600;
+        min-height: 48px;
+        border-top: 1px solid var(--line);
       }
-      .mock-wide .lines { flex: 1; display: grid; gap: 7px; }
-      .mock-wide .lines span {
-        height: 8px;
-        border-radius: 999px;
-        background: var(--line);
+      .preview em {
+        justify-self: end;
+        font-style: normal;
+        color: var(--accent);
+        background: var(--tint);
+        padding: 5px 9px;
+        font-size: 12px;
+        border-radius: 8px;
+        font-weight: 800;
       }
-      .mock-wide .lines span:first-child { width: 62%; background: var(--muted); opacity: 0.45; }
-      .mock-wide .lines span:last-child { width: 40%; }
+      .shifts li:nth-last-child(-n+2) em, #requests .item:nth-child(2) em, #clock[data-state="paused"] .state {
+        color: #8d5407;
+        background: #fff2d6;
+      }
+      .item { gap: 8px; flex: 1; border-top: 1px solid var(--line); font-size: 15px; font-weight: 800; }
+      .item small, .balance small { display: block; margin-top: 4px; }
+      .item em { background: #e2f8ee; color: #067552; }
+      #requests .panel-top { margin-bottom: 12px; }
+      .balance { padding-block: 24px; font-size: 14px; font-weight: 600; color: var(--muted); }
+      .balance strong { display: block; color: var(--ink); font-size: 36px; letter-spacing: -.045em; }
+      .meter {
+        margin: 16px 0 10px;
+        height: 10px;
+        border-radius: 8px;
+        background: linear-gradient(to right, var(--accent) 41.67%, #65cdba 41.67% 50%, var(--line) 50%);
+      }
+      @media (hover: hover) {
+        .card .btn:hover, .card button:hover { transform: translateY(-2px); box-shadow: 0 7px 16px -6px #1935684d; }
+        .tabs button[aria-selected="false"]:hover, #punch:not(:only-child):hover { background: var(--tint); color: var(--accent); }
+      }
+      @media (prefers-color-scheme: dark) {
+        .card { --paper: #101d34; --tint: #213559; --accent: #9dc2ff; }
+        .card::before { mask-image: linear-gradient(90deg, transparent, #000 75%); filter: brightness(.7); }
+        .preview { border-color: #6483b2; box-shadow: 0 22px 40px -10px #020e2e75, 0 0 0 6px #a0bfff30; }
+        .live, .state, .item em { background: #12392f; color: #85f4c8; }
+        .dial { outline: 1px solid #3c5379; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        [role="tabpanel"] { animation: rise .32s ease-out; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card button, .card .btn { transition: none; }
+        .card button:hover, .card .btn:hover { transform: none; }
+      }
 
       /* ---------- Pie ---------- */
       footer {
@@ -469,30 +460,55 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .rise, .eyebrow .dot, .badge-live .dot { animation: none; }
-        .btn, .btn svg, nav a { transition: none; }
-        .btn:hover { transform: none; }
+        .rise, .eyebrow .dot { animation: none; }
+        nav a { transition: none; }
       }
 
       /* ---------- Móvil ---------- */
+      @media (max-width: 980px) {
+        .card { padding-inline: 28px; grid-template-columns: 1fr 1fr; }
+        .tabs button { font-size: 13px; padding-inline: 8px; }
+        .preview { padding: 21px; justify-self: end; width: min(94%, 354px); }
+      }
       @media (max-width: 820px) {
-        .card { grid-template-columns: 1fr; }
-        .card-visual {
-          border-left: none;
-          border-top: 1px solid var(--line);
-          padding-block: 28px;
+        .card {
+          grid-template-columns: 100%;
+          gap: 30px;
+          padding: 34px 22px 40px;
         }
-        .card-actions { margin-top: 0; }
+        .card::before {
+          inset: auto 0 0;
+          height: 408px;
+          mask-image: linear-gradient(transparent, black 44%);
+        }
+        .card-body { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .card .btn { order: 1; margin-top: 20px; justify-content: center; }
+        .explore { order: 2; width: min(100%, 400px); margin-top: 32px; }
+        .tabs { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1.3fr; gap: 4px; }
+        .tabs button { min-height: 44px; padding-inline: 2px; }
+        .preview { justify-self: center; width: min(100%, 370px); scroll-margin-block: 14px; }
       }
       @media (max-width: 480px) {
         .wrap { width: calc(100% - 32px); }
         nav a { padding-inline: 10px; font-size: 14.5px; }
-        .brand-name { font-size: 15px; }
-        .mock { grid-template-columns: 1fr; }
-        .mock-clock { flex-direction: row; padding-block: 16px; }
-        .mock-clock .ring { width: 72px; height: 72px; }
-        .btn { width: 100%; justify-content: center; }
-        .card-domain { width: 100%; text-align: center; }
+        .card { padding-inline: 16px; border-radius: 24px; }
+        .card-top { gap: 5px; font-size: clamp(32px, 9.6vw, 40px); }
+        .live { font-size: 11px; margin-left: 6px; padding: 5px 9px; }
+        .card-desc { margin-top: 14px; }
+        .card .btn { width: 100%; }
+        .tabs button { font-size: 12px; }
+        .preview { width: min(370px, 100% - 8px); padding: 18px; border-radius: 22px; }
+        [role="tabpanel"] { min-height: max(264px, 112px + 56cqw); }
+        .shifts li { min-height: 43px; }
+      }
+      @media (max-width: 374px) {
+        .tabs { grid-template-columns: 1fr 1fr; }
+        .preview { padding: 14px; }
+        .panel-top h3 { font-size: 17px; }
+        .actions { gap: 5px; }
+        .actions button, .shifts li, .item { font-size: 12px; }
+        .workday dd { font-size: 14px; }
+        .preview em { padding-inline: 6px; }
       }
     </style>
   </head>
@@ -519,51 +535,87 @@
         </section>
 
         <section class="project rise rise-4" id="proyectos" aria-label="Proyectos">
-          <article class="card">
+          <article class="card" aria-labelledby="jornada">
             <div class="card-body">
               <div class="card-top">
-                <h2>Jornada</h2>
-                <span class="badge-live"><span class="dot" aria-hidden="true"></span>En vivo</span>
+                <svg class="j-mark" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                  <path d="M13 67.2A35 35 0 0 1 65.6 24.7" fill="none" stroke="currentColor" stroke-width="6.4"/>
+                  <path d="M82.5 29.5V53A37.5 37.5 0 0 1 16.3 77.1A6 6 0 0 1 25.5 69.4A25.5 25.5 0 0 0 70.5 53V41.5ZM42 29A3 3 0 0 1 48 29V37L42 43Z"/>
+                  <path d="M45 53L77.5 20.5" stroke="var(--blue)" stroke-width="10.5" stroke-linecap="round"/>
+                </svg>
+                <h2 id="jornada">Jornada</h2>
+                <span class="live">En vivo</span>
               </div>
-              <p class="card-desc">
-                Control horario, turnos, vacaciones y solicitudes para pymes.
-                Fichar en dos toques para el empleado; la empresa de un vistazo para quien la dirige.
-              </p>
-              <ul class="chips">
-                <li>Control horario</li>
-                <li>Turnos</li>
-                <li>Vacaciones</li>
-                <li>Solicitudes</li>
-              </ul>
-              <div class="card-actions">
-                <a class="btn" href="https://jornada.anasaa.app/" target="_blank" rel="noopener">
-                  Entrar en Jornada
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
-                </a>
+              <p class="card-desc">Control horario para pymes. Tu equipo ficha en segundos y tú gestionas los turnos, las vacaciones y las solicitudes.</p>
+              <div class="explore" hidden>
+                <p id="demo-label">Prueba la demo</p>
+                <div class="tabs" role="tablist" aria-labelledby="demo-label">
+                  <button role="tab" id="clock-tab" aria-selected="true" aria-controls="clock">Fichaje</button>
+                  <button role="tab" id="week-tab" aria-selected="false" aria-controls="week" tabindex="-1">Turnos</button>
+                  <button role="tab" id="leave-tab" aria-selected="false" aria-controls="leave" tabindex="-1">Vacaciones</button>
+                  <button role="tab" id="requests-tab" aria-selected="false" aria-controls="requests" tabindex="-1">Solicitudes</button>
+                </div>
               </div>
+              <a class="btn" href="https://jornada.anasaa.app/" target="_blank" rel="noopener">
+                Entrar en Jornada
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M6 6h12v12"/></svg>
+              </a>
             </div>
 
-            <div class="card-visual" aria-hidden="true">
-              <div class="mock">
-                <div class="mock-panel mock-clock">
-                  <div class="ring">
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="var(--line)"/><path d="M12 7v5l3.5 2"/></svg>
+            <div class="preview" role="region" aria-label="Demostración de Jornada con datos de ejemplo">
+              <div id="clock" role="tabpanel" aria-labelledby="clock-tab" tabindex="0">
+                <div class="panel-top"><h3>Mi jornada</h3><span class="state" role="status">En jornada</span></div>
+                <div class="workday">
+                  <div class="dial">
+                    <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">
+                      <circle cx="90" cy="90" r="84" stroke="#7198d5" stroke-opacity=".4" stroke-width="3"/>
+                      <circle cx="90" cy="90" r="75" stroke="#ddedff" stroke-opacity=".6" stroke-width="7" pathLength="60" stroke-dasharray=".29 .71"/>
+                      <circle cx="90" cy="90" r="67" stroke="#bce3ff" stroke-opacity=".25"/>
+                      <g transform="rotate(-90 90 90)">
+                        <circle id="arc" cx="90" cy="90" r="84" stroke="currentColor" pathLength="60" stroke-width="3" stroke-dasharray="39 60"/>
+                        <g id="hand" transform="rotate(234 90 90)">
+                          <circle cx="174" cy="90" r="9" fill="currentColor" opacity=".2"/>
+                          <circle cx="174" cy="90" r="5" fill="currentColor" stroke="#142c53" stroke-width="2"/>
+                        </g>
+                      </g>
+                    </svg>
+                    <time role="timer" aria-label="Tiempo efectivo" datetime="PT5H24M39S">05:24:39</time>
+                    <span>Tiempo efectivo</span>
                   </div>
-                  <div class="mock-btn"></div>
+                  <dl>
+                    <div><dt>Entrada</dt><dd id="arrival">08:30</dd></div>
+                    <div><dt>Pausas</dt><dd id="breaks">15 min</dd></div>
+                    <div><dt>Objetivo</dt><dd>8 h</dd></div>
+                  </dl>
                 </div>
-                <div class="mock-panel mock-week">
-                  <div class="mock-row"><span class="day"></span><span class="bar" style="--fill:82%"></span></div>
-                  <div class="mock-row"><span class="day"></span><span class="bar" style="--fill:68%"></span></div>
-                  <div class="mock-row"><span class="day"></span><span class="bar" style="--fill:90%"></span></div>
-                  <div class="mock-row"><span class="day"></span><span class="bar" style="--fill:56%"></span></div>
-                  <div class="mock-row is-off"><span class="day"></span><span class="bar"></span></div>
+                <div class="actions" hidden>
+                  <button id="pause"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zm7 0h3v12h-3z"/></svg><span>Pausar</span></button>
+                  <button id="punch"><i aria-hidden="true"></i><span>Fichar salida</span></button>
                 </div>
-                <div class="mock-panel mock-wide">
-                  <span class="check">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
-                  </span>
-                  <span class="lines"><span></span><span></span></span>
+              </div>
+              <div id="week" role="tabpanel" aria-labelledby="week-tab" tabindex="0" hidden>
+                <div class="panel-top"><h3>Mis turnos</h3><strong>40 h</strong></div>
+                <ol class="shifts">
+                  <li><b>Lun</b><span>08:30 – 16:30</span><em>Mañana</em></li>
+                  <li><b>Mar</b><span>08:30 – 16:30</span><em>Mañana</em></li>
+                  <li><b>Mié</b><span>08:30 – 16:30</span><em>Mañana</em></li>
+                  <li><b>Jue</b><span>14:00 – 22:00</span><em>Tarde</em></li>
+                  <li><b>Vie</b><span>14:00 – 22:00</span><em>Tarde</em></li>
+                </ol>
+              </div>
+              <div id="leave" role="tabpanel" aria-labelledby="leave-tab" tabindex="0" hidden>
+                <div class="panel-top"><h3>Mis vacaciones</h3></div>
+                <div class="balance"><strong>12 días</strong> disponibles
+                  <div class="meter"></div>
+                  <small>10 disfrutados · 2 aprobados · 24 en total</small>
                 </div>
+                <div class="item"><div>14 – 15 de junio<small>Vacaciones · 2 días</small></div><em>Aprobada</em></div>
+              </div>
+              <div id="requests" role="tabpanel" aria-labelledby="requests-tab" tabindex="0" hidden>
+                <div class="panel-top"><h3>Mis solicitudes</h3></div>
+                <div class="item"><div>Formación<small>6 de mayo</small></div><em>Pendiente</em></div>
+                <div class="item"><div>Certificado laboral<small>23 de abril</small></div><em>Aprobada</em></div>
+                <div class="item"><div>Teletrabajo<small>16 de abril</small></div><em>Aprobada</em></div>
               </div>
             </div>
           </article>

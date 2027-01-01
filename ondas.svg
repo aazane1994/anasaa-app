@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="460" viewBox="0 0 780 460" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".6">
+      <stop stop-color="#f8fcff"/><stop offset=".46" stop-color="#c5e1ff"/><stop offset="1" stop-color="#4679ff"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".2" y1=".9" x2=".8" y2="0">
+      <stop stop-color="#e4faff"/><stop offset=".48" stop-color="#6fb8ff"/><stop offset=".73" stop-color="#466bfa"/><stop offset="1" stop-color="#c1e3ff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1=".35" x2=".35" y2="1">
+      <stop stop-color="#c6f7ff"/><stop offset=".24" stop-color="#67c1ff"/><stop offset=".58" stop-color="#2f74ff"/><stop offset="1" stop-color="#1436b9"/>
+    </linearGradient>
+    <linearGradient id="satin" x1=".1" y1=".6" x2=".9" y2=".85">
+      <stop stop-color="#d1efff"/><stop offset=".29" stop-color="#6387ff"/><stop offset=".66" stop-color="#143ed3"/><stop offset=".87" stop-color="#1b56eb"/><stop offset="1" stop-color="#69bcff"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".35" y2="1">
+      <stop stop-color="#93f3ff"/><stop offset=".46" stop-color="#449cff"/><stop offset="1" stop-color="#1c42ef"/>
+    </linearGradient>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#3261c8" opacity=".17"/></pattern>
+    <path id="line" d="M56 505C330 418 214 61 453 -30" fill="none" stroke="white" stroke-width=".85"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h780v460H0z"/>
+  <path fill="url(#dots)" d="M0 0h780v460H0z"/>
+  <path d="M0 460C457 462 248 38 630 -20H780V460Z" fill="url(#light)"/>
+  <g opacity=".58">
+    <use href="#line"/><use href="#line" x="10"/><use href="#line" x="20"/><use href="#line" x="30"/><use href="#line" x="40"/><use href="#line" x="50"/><use href="#line" x="60"/><use href="#line" x="70"/><use href="#line" x="80"/><use href="#line" x="90"/>
+  </g>
+  <path d="M0 460C420 425 331 199 554 122Q720 64 800 -60V470H0Z" fill="url(#blue)" stroke="#d4ffff" stroke-width="1.2"/>
+  <path d="M0 484C340 316 527 492 803 64L800 470Z" fill="url(#satin)"/>
+  <path d="M230 470C523 409 729 378 800 207V472Z" fill="url(#edge)" stroke="#80cfff"/>
+  <path d="M445 480Q669 359 814 358V485Z" fill="url(#blue)"/>
+</svg>
