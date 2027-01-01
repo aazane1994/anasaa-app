@@ -10,15 +10,24 @@ const hand = clock.querySelector('#hand');
 const breaks = clock.querySelector('#breaks');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-let state = 'running';
-let worked = 5 * 3600 + 24 * 60 + 39;
-let paused = 15 * 60;
+let state = 'idle';
+let worked = 0;
+let paused = 0;
 let since = performance.now();
 let interval;
 const pad = n => String(n).padStart(2, '0');
 const elapsed = () => (performance.now() - since) / 1000;
 
 function render() {
+  if (state === 'idle') {
+    const now = new Date();
+    timer.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(pad).join(':');
+    timer.dateTime = timer.textContent;
+    arc.setAttribute('stroke-dasharray', now.getSeconds() + ' 60');
+    hand.setAttribute('transform', 'rotate(' + now.getSeconds() * 6 + ' 90 90)');
+    breaks.textContent = '0 min';
+    return;
+  }
   const total = Math.floor(worked + (state === 'running' ? elapsed() : 0));
   const h = Math.floor(total / 3600);
   const m = Math.floor(total / 60) % 60;
@@ -35,23 +44,23 @@ function sync() {
   clearInterval(interval);
   if (clock.hidden || document.hidden) return;
   render();
-  if (state !== 'done') interval = setInterval(render, 1000);
+  interval = setInterval(render, 1000);
 }
 
 function change(next) {
   if (state === 'running') worked += elapsed();
   if (state === 'paused') paused += elapsed();
-  if (state === 'done') {
+  if (state === 'done' || state === 'idle') {
     worked = paused = 0;
     clock.querySelector('#arrival').textContent = new Date().toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'});
   }
   since = performance.now();
   state = next;
   clock.dataset.state = state;
-  clock.querySelector('.state').textContent = { running:'En jornada', paused:'En pausa', done:'Finalizada' }[state];
-  pause.hidden = state === 'done';
+  clock.querySelector('.state').textContent = { running:'En jornada', paused:'En pausa', done:'Finalizada', idle:'Sin fichar' }[state];
+  pause.hidden = state === 'done' || state === 'idle';
   pause.querySelector('span').textContent = state === 'paused' ? 'Reanudar' : 'Pausar';
-  punch.querySelector('span').textContent = state === 'done' ? 'Fichar entrada' : 'Fichar salida';
+  punch.querySelector('span').textContent = (state === 'done' || state === 'idle') ? 'Fichar entrada' : 'Fichar salida';
   sync();
 }
 
@@ -80,7 +89,7 @@ tabs.forEach((tab, index) => {
   });
 });
 pause.addEventListener('click', () => change(state === 'paused' ? 'running' : 'paused'));
-punch.addEventListener('click', () => change(state === 'done' ? 'running' : 'done'));
+punch.addEventListener('click', () => change((state === 'done' || state === 'idle') ? 'running' : 'done'));
 document.addEventListener('visibilitychange', sync);
 card.querySelector('.explore').hidden = false;
 card.querySelector('.actions').hidden = false;
